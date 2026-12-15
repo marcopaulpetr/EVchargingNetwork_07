@@ -68,6 +68,10 @@ public class StepDefinitions {
         customers.deleteCustomer(customerId);
     }
 
+    @When("a customer adds credit of {double} EUR to the customer account {string}")
+    public void aCustomerAddsCredit(double amount, String customerId) {
+        customers.readCustomer(customerId).addCredit(amount);
+    }
 
     @Then("the customer {string} is registered")
     public void theCustomerIsRegistered(String customerId) {
