@@ -10,6 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class StepDefinitions {
     private final SiteManager sites = SiteManager.getInstance();
     private final ChargingPointManager chargingPoints = ChargingPointManager.getInstance();
+    private final CustomerManager customers = CustomerManager.getInstance();
 
     //==================================================================================================
     // Given: set up the network
@@ -18,13 +19,20 @@ public class StepDefinitions {
     public void aNewElectricChargingStationNetwork() {
         sites.clear();
         chargingPoints.clear();
+        customers.clear();
     }
 
+    @Given("a customer with the id {string} exists")
+    public void aCustomerWithTheIdExists(String customerId) {
+        customers.createCustomer(new Customer(customerId))
+                .setName("Test Customer " + customerId).setEmail(customerId.toLowerCase() + "@mail.at");
+    }
 
     @Given("a site with the id {string} exists")
     public void aSiteWithTheIdExists(String siteId) {
         createSite(siteId, "Test Site " + siteId, "Teststrasse 1, 1010 Wien");
     }
+
 
     @Given("the following sites exist:")
     public void theFollowingSitesExist(DataTable dataTable) {
@@ -36,7 +44,60 @@ public class StepDefinitions {
         addChargingPoint(siteId, chargingPointId, mode);
     }
 
+    //==================================================================================================
+    // Customer account (EP-01, EP-02)
+    //==================================================================================================
+    @When("a customer registers with the id {string}, the name {string} and the e-mail {string}")
+    public void aCustomerRegisters(String customerId, String name, String email) {
+        register(customerId, name, email);
+    }
 
+    @When("the following customers register:")
+    public void theFollowingCustomersRegister(DataTable dataTable) {
+        for (Map<String, String> row : dataTable.asMaps())
+            register(row.get("id"), row.get("name"), row.get("email"));
+    }
+
+    @When("a customer updates the customer account {string} with the name {string} and the e-mail {string}")
+    public void aCustomerUpdatesTheCustomerAccount(String customerId, String name, String email) {
+        customers.updateCustomer(new Customer(customerId).setName(name).setEmail(email));
+    }
+
+    @When("a customer deletes the customer account {string}")
+    public void aCustomerDeletesTheCustomerAccount(String customerId) {
+        customers.deleteCustomer(customerId);
+    }
+
+
+    @Then("the customer {string} is registered")
+    public void theCustomerIsRegistered(String customerId) {
+        assertThat(customers.readCustomer(customerId)).isNotNull();
+    }
+
+    @Then("the name of the customer {string} is {string}")
+    public void theNameOfTheCustomerIs(String customerId, String name) {
+        assertThat(customers.readCustomer(customerId).getName()).isEqualTo(name);
+    }
+
+    @Then("the e-mail of the customer {string} is {string}")
+    public void theEmailOfTheCustomerIs(String customerId, String email) {
+        assertThat(customers.readCustomer(customerId).getEmail()).isEqualTo(email);
+    }
+
+    @Then("the credit of the customer {string} is {double} EUR")
+    public void theCreditOfTheCustomerIs(String customerId, double credit) {
+        assertThat(customers.readCustomer(customerId).getCredit()).isEqualTo(credit);
+    }
+
+    @Then("the number of customers is {int}")
+    public void theNumberOfCustomersIs(int expected) {
+        assertThat(customers.readAll()).hasSize(expected);
+    }
+
+    @Then("the customer list shows following output:")
+    public void theCustomerListShowsFollowingOutput(String expectedOutput) {
+        assertThat(customers.toString()).isEqualTo(expectedOutput);
+    }
 
     //==================================================================================================
     // Sites (EP-06)
@@ -154,6 +215,9 @@ public class StepDefinitions {
     // Helper methods
     //==================================================================================================
 
+    private void register(String customerId, String name, String email) {
+        customers.createCustomer(new Customer(customerId)).setName(name).setEmail(email);
+    }
 
     private void createSite(String siteId, String name, String address) {
         sites.createSite(new Site(siteId)).setName(name).setAddress(address);
