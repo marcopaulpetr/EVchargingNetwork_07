@@ -202,6 +202,7 @@ public class StepDefinitions {
             assertThat(site.getChargingPoints().size()).isBetween(min, max);
     }
 
+
     @Then("the charging point {string} has the charging mode {string}")
     public void theChargingPointHasTheChargingMode(String chargingPointId, String mode) {
         assertThat(chargingPoints.readChargingPoint(chargingPointId).getChargingPointMode())
