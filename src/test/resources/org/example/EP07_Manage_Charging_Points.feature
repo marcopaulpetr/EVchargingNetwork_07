@@ -2,38 +2,11 @@ Feature: Manage Charging Points
   As an owner, I want to configure and maintain charging points so that the charging infrastructure and its
   operating information are accurate.
 
+
+
   Background:
     Given a new ElectricChargingStationNetwork
-
-
-  Scenario: Add a charging point to a site
-    Given a site with the id "S01" exists
-    When the owner adds the charging point "S01-CP01" with the charging mode "AC" to the site "S01"
-    Then the site "S01" has 1 charging point
-    And the charging point "S01-CP01" has the status "AVAILABLE"
-
-
-  Scenario: Set the charging mode of a charging point
-    Given a site with the id "S01" exists
-    And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
-    When the owner sets the charging mode of the charging point "S01-CP01" to "DC"
-    Then the charging point "S01-CP01" has the charging mode "DC"
-
-
-  Scenario Outline: Set the status of a charging point
-    Given a site with the id "S01" exists
-    And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
-    When the owner sets the status of the charging point "S01-CP01" to "<status>"
-    Then the charging point "S01-CP01" has the status "<status>"
-
-    Examples: Operating statuses
-      | status       |
-      | OCCUPIED     |
-      | OUT_OF_ORDER |
-
-
-  Scenario: Add charging points to ten sites
-    Given the following sites exist:
+    And the following sites exist:
       | id  | name              | address                                       |
       | S01 | Vienna Central    | Mariahilfer Strasse 10, 1060 Wien             |
       | S02 | Vienna North      | Floridsdorfer Hauptstrasse 25, 1210 Wien      |
@@ -45,6 +18,32 @@ Feature: Manage Charging Points
       | S08 | Baden             | Hauptplatz 1, 2500 Baden                      |
       | S09 | Tulln             | Hauptplatz 5, 3430 Tulln                      |
       | S10 | Wiener Neustadt   | Neunkirchner Strasse 20, 2700 Wiener Neustadt |
+
+
+  Scenario: Add a charging point to a site
+    When the owner adds the charging point "S01-CP01" with the charging mode "AC" to the site "S01"
+    Then the site "S01" has 1 charging point
+    And the charging point "S01-CP01" has the status "AVAILABLE"
+
+
+  Scenario: Set the charging mode of a charging point
+    And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
+    When the owner sets the charging mode of the charging point "S01-CP01" to "DC"
+    Then the charging point "S01-CP01" has the charging mode "DC"
+
+
+  Scenario Outline: Set the status of a charging point
+    And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
+    When the owner sets the status of the charging point "S01-CP01" to "<status>"
+    Then the charging point "S01-CP01" has the status "<status>"
+
+    Examples: Operating statuses
+      | status       |
+      | OCCUPIED     |
+      | OUT_OF_ORDER |
+
+
+  Scenario: Add charging points to ten sites
     When the owner adds the following charging points:
       | site | id    | mode |
       | S01  | S01-CP01 | AC   |
@@ -84,7 +83,6 @@ Feature: Manage Charging Points
     And every site has between 2 and 5 charging points
 
   Scenario: Update a charging point
-    Given a site with the id "S01" exists
     And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
     When the owner updates the charging point "S01-CP01" with the charging mode "DC" and the status "OUT_OF_ORDER"
     Then the charging point "S01-CP01" has the charging mode "DC"
@@ -92,7 +90,6 @@ Feature: Manage Charging Points
 
 
   Scenario: Delete a charging point
-    Given a site with the id "S01" exists
     And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"
     When the owner deletes the charging point "S01-CP01"
     Then the site "S01" has 0 charging points
