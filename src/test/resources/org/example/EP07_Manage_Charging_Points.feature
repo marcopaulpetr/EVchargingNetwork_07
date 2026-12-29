@@ -81,6 +81,13 @@ Feature: Manage Charging Points
       | S10  | S10-CP03 | AC   |
     Then the number of charging points is 33
     And every site has between 2 and 5 charging points
+    And the site "S09" has the following charging points:
+      | id       | mode |
+      | S09-CP01 | AC   |
+      | S09-CP02 | DC   |
+      | S09-CP03 | AC   |
+      | S09-CP04 | DC   |
+      | S09-CP05 | AC   |
 
   Scenario: Update a charging point
     And a charging point "S01-CP01" with the charging mode "AC" exists at the site "S01"

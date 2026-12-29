@@ -52,11 +52,12 @@ public class ElectricChargingStationNetwork {
             Site site = sites.readSite(siteData[i][0]);
             for (int k = 1; k <= pointsPerSite[i]; k++) {
                 ChargingPointMode mode = (k % 2 == 1) ? ChargingPointMode.AC : ChargingPointMode.DC;
-                chargingPoints.createChargingPoint(new ChargingPoint(String.format("%s-CP%02d", site.getSiteId(), k)), site)
+                chargingPoints.createChargingPoint(new ChargingPoint(String.format("%s-CP%02d", site.getSiteId(), k)))
+                        .setSite(site)
                         .setChargingPointMode(mode);
             }
         }
-        printSitesWithChargingPoints(sites);
+        printSitesWithChargingPoints(sites,chargingPoints);
 
         //-------------------------------- 4. Change the status of two charging points ---------------------------
         printTitle("4. Change the status of two charging points");
@@ -80,10 +81,14 @@ public class ElectricChargingStationNetwork {
         printTitle("7. Delete the charging point S10-CP03");
         chargingPoints.deleteChargingPoint("S10-CP03");
         System.out.println(sites.readSite("S10"));
+        for(ChargingPoint chargingPoint: chargingPoints.readChargingPoints("S10")){
+            System.out.println(chargingPoint);
+        }
+
 
         //-------------------------------- Final overview --------------------------------------------------------
         printTitle("Final overview of the network");
-        printSitesWithChargingPoints(sites);
+        printSitesWithChargingPoints(sites,chargingPoints);
         System.out.println();
         System.out.println(customers.readAll().size() + " customers, "
                 + sites.readAll().size() + " sites, "
@@ -91,10 +96,10 @@ public class ElectricChargingStationNetwork {
     }
 
     /** Prints every site followed by its charging points. */
-    private static void printSitesWithChargingPoints(SiteManager sites) {
+    private static void printSitesWithChargingPoints(SiteManager sites,ChargingPointManager chargingPoints) {
         for (Site site : sites.readAll()) {
             System.out.println(site);
-            for (ChargingPoint chargingPoint : site.getChargingPoints())
+            for (ChargingPoint chargingPoint : chargingPoints.readChargingPoints(site.getSiteId()))
                 System.out.println("    - " + chargingPoint);
         }
     }
