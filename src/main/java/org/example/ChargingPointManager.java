@@ -18,9 +18,8 @@ public class ChargingPointManager {
     }
 
     /** Creates the charging point and adds it to the given site. */
-    public ChargingPoint createChargingPoint(ChargingPoint chargingPoint, Site site) {
+    public ChargingPoint createChargingPoint(ChargingPoint chargingPoint) {
         chargingPoints.add(chargingPoint);
-        site.addChargingPoint(chargingPoint);
         return chargingPoint;
     }
 
@@ -30,23 +29,24 @@ public class ChargingPointManager {
                 .findFirst().orElse(null);
     }
 
+    public List<ChargingPoint> readChargingPoints(String siteId) {
+        return chargingPoints.stream()
+                .filter(cp -> cp.getSite().getSiteId().equals(siteId))
+                .toList();
+    }
+
     /** Copies mode and status of the given charging point into the existing one with the same id. */
-    public boolean updateChargingPoint(ChargingPoint chargingPoint) {
-        ChargingPoint existing = (chargingPoint == null) ? null : readChargingPoint(chargingPoint.getChargingPointId());
-        if (existing == null) return false;
+    public ChargingPoint updateChargingPoint(ChargingPoint chargingPoint) {
+        ChargingPoint existing = readChargingPoint(chargingPoint.getChargingPointId());
         existing.setChargingPointMode(chargingPoint.getChargingPointMode())
                 .setChargingPointStatus(chargingPoint.getChargingPointStatus());
-        return true;
+        return existing;
     }
 
     /** Deletes the charging point from the manager and from its site. */
-    public boolean deleteChargingPoint(String chargingPointId) {
+    public void deleteChargingPoint(String chargingPointId) {
         ChargingPoint existing = readChargingPoint(chargingPointId);
-        if (existing == null) return false;
         chargingPoints.remove(existing);
-        for (Site site : SiteManager.getInstance().readAll())
-            site.removeChargingPoint(chargingPointId);
-        return true;
     }
 
     public List<ChargingPoint> readAll() {

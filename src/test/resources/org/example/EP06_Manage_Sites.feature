@@ -30,16 +30,16 @@ Feature: Manage Sites
     And the site list shows following output:
       """
       Sites:
-        S01: Vienna Central (Mariahilfer Strasse 10, 1060 Wien) - 0 charging points
-        S02: Vienna North (Floridsdorfer Hauptstrasse 25, 1210 Wien) - 0 charging points
-        S03: Vienna South (Triester Strasse 80, 1100 Wien) - 0 charging points
-        S04: Vienna West (Hietzinger Hauptstrasse 15, 1130 Wien) - 0 charging points
-        S05: Vienna East (Wagramer Strasse 40, 1220 Wien) - 0 charging points
-        S06: Schwechat Airport (Flughafenstrasse 3, 2320 Schwechat) - 0 charging points
-        S07: Klosterneuburg (Rathausplatz 2, 3400 Klosterneuburg) - 0 charging points
-        S08: Baden (Hauptplatz 1, 2500 Baden) - 0 charging points
-        S09: Tulln (Hauptplatz 5, 3430 Tulln) - 0 charging points
-        S10: Wiener Neustadt (Neunkirchner Strasse 20, 2700 Wiener Neustadt) - 0 charging points
+        S01: Vienna Central (Mariahilfer Strasse 10, 1060 Wien)
+        S02: Vienna North (Floridsdorfer Hauptstrasse 25, 1210 Wien)
+        S03: Vienna South (Triester Strasse 80, 1100 Wien)
+        S04: Vienna West (Hietzinger Hauptstrasse 15, 1130 Wien)
+        S05: Vienna East (Wagramer Strasse 40, 1220 Wien)
+        S06: Schwechat Airport (Flughafenstrasse 3, 2320 Schwechat)
+        S07: Klosterneuburg (Rathausplatz 2, 3400 Klosterneuburg)
+        S08: Baden (Hauptplatz 1, 2500 Baden)
+        S09: Tulln (Hauptplatz 5, 3430 Tulln)
+        S10: Wiener Neustadt (Neunkirchner Strasse 20, 2700 Wiener Neustadt)
       """
 
 

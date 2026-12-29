@@ -5,6 +5,7 @@ public class ChargingPoint {
     private final String chargingPointId;
     private ChargingPointMode chargingMode;
     private ChargingPointStatus status;
+    private Site site;
 
     /** Creates an available charging point; the charging mode is set afterwards with setChargingPointMode. */
     public ChargingPoint(String chargingPointId) {
@@ -24,6 +25,8 @@ public class ChargingPoint {
         return status;
     }
 
+    public Site getSite() { return site; }
+
     public ChargingPoint setChargingPointMode(ChargingPointMode chargingMode) {
         this.chargingMode = chargingMode;
         return this;
@@ -31,6 +34,10 @@ public class ChargingPoint {
 
     public ChargingPoint setChargingPointStatus(ChargingPointStatus status) {
         this.status = status;
+        return this;
+    }
+    public ChargingPoint setSite(Site site) {
+        this.site = site;
         return this;
     }
 

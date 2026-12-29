@@ -3,6 +3,7 @@ package org.example;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -188,7 +189,7 @@ public class StepDefinitions {
 
     @Then("the site {string} has {int} charging point(s)")
     public void theSiteHasChargingPoints(String siteId, int expected) {
-        assertThat(sites.readSite(siteId).getChargingPoints()).hasSize(expected);
+        assertThat(chargingPoints.readChargingPoints(siteId)).hasSize(expected);
     }
 
     @Then("the number of charging points is {int}")
@@ -199,9 +200,21 @@ public class StepDefinitions {
     @Then("every site has between {int} and {int} charging points")
     public void everySiteHasBetweenChargingPoints(int min, int max) {
         for (Site site : sites.readAll())
-            assertThat(site.getChargingPoints().size()).isBetween(min, max);
+            assertThat(chargingPoints.readChargingPoints(site.getSiteId()).size()).isBetween(min, max);
     }
 
+    @Then("the site {string} has the following charging points:")
+    public void theSiteHasTheFollowingChargingPoints(String siteId, DataTable dataTable) {
+        List<Map<String, String>> expected = dataTable.asMaps();
+
+        assertThat(chargingPoints.readChargingPoints(siteId))
+                .extracting(ChargingPoint::getChargingPointId)
+                .containsExactlyInAnyOrderElementsOf(expected.stream().map(row -> row.get("id")).toList());
+
+        for (Map<String, String> row : expected)
+            assertThat(chargingPoints.readChargingPoint(row.get("id")).getChargingPointMode())
+                    .isEqualTo(ChargingPointMode.valueOf(row.get("mode")));
+    }
 
     @Then("the charging point {string} has the charging mode {string}")
     public void theChargingPointHasTheChargingMode(String chargingPointId, String mode) {
@@ -235,7 +248,8 @@ public class StepDefinitions {
     }
 
     private ChargingPoint addChargingPoint(String siteId, String chargingPointId, String mode) {
-        return chargingPoints.createChargingPoint(new ChargingPoint(chargingPointId), sites.readSite(siteId))
+        return chargingPoints.createChargingPoint(new ChargingPoint(chargingPointId))
+                .setSite(sites.readSite(siteId))
                 .setChargingPointMode(ChargingPointMode.valueOf(mode));
     }
 
